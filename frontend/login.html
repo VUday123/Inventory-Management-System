@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Inventory Management System</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="auth-page">
+  <!-- Left Panel -->
+  <div class="auth-left">
+    <div class="brand">
+      <div class="brand-icon">📦</div>
+      <div>
+        <h1>InvenTrack</h1>
+        <span>Inventory Management System</span>
+      </div>
+    </div>
+    <h2>Manage your<br><span>inventory smarter</span></h2>
+    <p>A complete solution to track products, suppliers, transactions, and generate insightful reports — all in one place.</p>
+    <div class="auth-features">
+      <div class="auth-feature">
+        <div class="auth-feature-icon">📊</div>
+        <span>Real-time dashboard with live stock alerts</span>
+      </div>
+      <div class="auth-feature">
+        <div class="auth-feature-icon">🔍</div>
+        <span>Barcode scanner for instant product lookup</span>
+      </div>
+      <div class="auth-feature">
+        <div class="auth-feature-icon">📄</div>
+        <span>Generate and print professional invoices</span>
+      </div>
+      <div class="auth-feature">
+        <div class="auth-feature-icon">📈</div>
+        <span>Sales reports with CSV export</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="auth-right">
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <h3>Welcome back 👋</h3>
+        <p>Sign in to your account to continue</p>
+      </div>
+
+      <div id="alert" class="alert"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-wrap">
+            <i class="fas fa-user"></i>
+            <input type="text" id="username" name="username" required placeholder="Enter your username">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="password" name="password" required placeholder="Enter your password">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" style="margin-top:8px;">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+      </form>
+
+      <div class="auth-card-footer">
+        Don't have an account? <a href="register.html">Create one here</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barcode Scanner — InvenTrack</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">📦</div>
+      <div><h2>InvenTrack</h2><span>Management System</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="products.html"><i class="fas fa-box"></i> Products</a>
+      <a href="suppliers.html"><i class="fas fa-truck"></i> Suppliers</a>
+      <a href="transactions.html"><i class="fas fa-exchange-alt"></i> Transactions</a>
+      <div class="nav-section-label">Tools</div>
+      <a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a>
+      <a href="scanner.html" class="active"><i class="fas fa-barcode"></i> Barcode Scanner</a>
+      <a href="invoices.html"><i class="fas fa-file-invoice"></i> Invoices</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar" id="userAvatar">U</div>
+        <div class="user-card-info"><strong id="username">Loading...</strong><span>Administrator</span></div>
+      </div>
+      <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title"><h3>Barcode Scanner</h3><p>Scan or enter a barcode to look up products</p></div>
+    </div>
+    <div class="page-body">
+      <div id="alert" class="alert"></div>
+
+      <!-- Scanner Input -->
+      <div class="scanner-box">
+        <div class="scanner-icon"><i class="fas fa-barcode"></i></div>
+        <h3 style="margin-bottom:8px;color:var(--dark)">Scan a Barcode</h3>
+        <p style="color:var(--text-muted);margin-bottom:24px;font-size:14px">Enter or scan a barcode to instantly find product details</p>
+        <div class="scanner-input-wrap">
+          <input type="text" id="barcodeInput" placeholder="Enter barcode number..." autofocus>
+          <button onclick="scanBarcode()" class="btn btn-primary"><i class="fas fa-search"></i> Lookup</button>
+        </div>
+      </div>
+
+      <!-- Product Result -->
+      <div id="productResult" class="product-result-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <h3 style="color:var(--dark)">Product Found</h3>
+          <div style="display:flex;gap:10px">
+            <button onclick="quickStockUpdate()" class="btn btn-info btn-sm"><i class="fas fa-boxes"></i> Update Stock</button>
+            <button onclick="quickSale()" class="btn btn-success btn-sm"><i class="fas fa-cash-register"></i> Quick Sale</button>
+          </div>
+        </div>
+        <div class="product-result-grid">
+          <div class="result-item"><label>Product Name</label><span id="resultName">—</span></div>
+          <div class="result-item"><label>SKU</label><span id="resultSku">—</span></div>
+          <div class="result-item"><label>Barcode</label><span id="resultBarcode">—</span></div>
+          <div class="result-item"><label>Category</label><span id="resultCategory">—</span></div>
+          <div class="result-item"><label>Stock</label><span id="resultStock">—</span></div>
+          <div class="result-item"><label>Unit Price</label><span id="resultPrice">—</span></div>
+          <div class="result-item"><label>Status</label><span id="resultStatus">—</span></div>
+        </div>
+      </div>
+
+      <!-- Scan History -->
+      <div class="card">
+        <div class="card-header">
+          <div><h3>Scan History</h3><p>Recent barcode lookups (stored locally)</p></div>
+          <button onclick="clearScanHistory()" class="btn btn-secondary btn-sm"><i class="fas fa-trash"></i> Clear</button>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Barcode</th><th>Product Name</th><th>Stock</th><th>Scanned At</th></tr></thead>
+            <tbody id="scanHistoryBody">
+              <tr><td colspan="4" style="text-align:center;padding:30px;color:var(--text-muted)">No scan history yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Stock Update Modal -->
+<div id="quickStockModal" class="modal">
+  <div class="modal-content" style="max-width:400px">
+    <div class="modal-header">
+      <h3>Quick Stock Update</h3>
+      <button class="modal-close" onclick="closeQuickStockModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="quickStockProductId">
+      <div style="background:#f8f9ff;border-radius:10px;padding:16px;margin-bottom:20px;">
+        <p style="font-size:13px;color:var(--text-muted)">Product</p>
+        <p style="font-weight:700;color:var(--dark)" id="quickStockProductName"></p>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:8px">Current Stock: <strong id="quickStockCurrentQuantity" style="color:var(--primary)"></strong></p>
+      </div>
+      <div class="form-group">
+        <label>New Quantity</label>
+        <input type="number" id="quickStockQuantity" min="0" required>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeQuickStockModal()" class="btn btn-secondary">Cancel</button>
+      <button onclick="performQuickStockUpdate()" class="btn btn-success"><i class="fas fa-check"></i> Update</button>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Sale Modal -->
+<div id="quickSaleModal" class="modal">
+  <div class="modal-content" style="max-width:400px">
+    <div class="modal-header">
+      <h3>Quick Sale</h3>
+      <button class="modal-close" onclick="closeQuickSaleModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="quickSaleProductId">
+      <div style="background:#f8f9ff;border-radius:10px;padding:16px;margin-bottom:20px;">
+        <p style="font-size:13px;color:var(--text-muted)">Product</p>
+        <p style="font-weight:700;color:var(--dark)" id="quickSaleProductName"></p>
+        <div style="display:flex;gap:20px;margin-top:8px">
+          <p style="font-size:13px;color:var(--text-muted)">Price: <strong id="quickSaleProductPrice" style="color:var(--success)"></strong></p>
+          <p style="font-size:13px;color:var(--text-muted)">In Stock: <strong id="quickSaleCurrentStock" style="color:var(--primary)"></strong></p>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Quantity to Sell</label>
+        <input type="number" id="quickSaleQuantity" min="1" value="1" required>
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <input type="text" id="quickSaleNotes" placeholder="Optional notes...">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeQuickSaleModal()" class="btn btn-secondary">Cancel</button>
+      <button onclick="performQuickSale()" class="btn btn-success"><i class="fas fa-cash-register"></i> Complete Sale</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/scanner.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions — InvenTrack</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">📦</div>
+      <div><h2>InvenTrack</h2><span>Management System</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="products.html"><i class="fas fa-box"></i> Products</a>
+      <a href="suppliers.html"><i class="fas fa-truck"></i> Suppliers</a>
+      <a href="transactions.html" class="active"><i class="fas fa-exchange-alt"></i> Transactions</a>
+      <div class="nav-section-label">Tools</div>
+      <a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a>
+      <a href="scanner.html"><i class="fas fa-barcode"></i> Barcode Scanner</a>
+      <a href="invoices.html"><i class="fas fa-file-invoice"></i> Invoices</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar" id="userAvatar">U</div>
+        <div class="user-card-info"><strong id="username">Loading...</strong><span>Administrator</span></div>
+      </div>
+      <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title"><h3>Transactions</h3><p>Track all inventory movements</p></div>
+      <div class="topbar-actions">
+        <button id="addTransactionBtn" onclick="openModal()" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> New Transaction</button>
+      </div>
+    </div>
+    <div class="page-body">
+      <div id="alert" class="alert"></div>
+      <div class="filter-bar">
+        <select id="typeFilter" style="min-width:180px">
+          <option value="">All Types</option>
+          <option value="SALE">Sale</option>
+          <option value="PURCHASE">Purchase</option>
+          <option value="RETURN">Return</option>
+          <option value="ADJUSTMENT">Adjustment</option>
+        </select>
+        <button onclick="filterTransactions()" class="btn btn-primary btn-sm"><i class="fas fa-filter"></i> Filter</button>
+        <button onclick="loadTransactions()" class="btn btn-secondary btn-sm"><i class="fas fa-sync"></i> Reset</button>
+      </div>
+      <div class="card">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr><th>Product</th><th>Type</th><th>Quantity</th><th>Unit Price</th><th>Total</th><th>Date</th><th>Notes</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="transactionsBody">
+              <tr><td colspan="8" style="text-align:center;padding:40px;color:var(--text-muted)"><i class="fas fa-spinner fa-spin"></i> Loading transactions...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Transaction Modal -->
+<div id="transactionModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>New Transaction</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Product *</label>
+        <select id="transactionProduct" required>
+          <option value="">Select a product...</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Transaction Type *</label>
+          <select id="transactionType" required>
+            <option value="">Select type...</option>
+            <option value="SALE">💰 Sale</option>
+            <option value="PURCHASE">🛒 Purchase</option>
+            <option value="RETURN">↩️ Return</option>
+            <option value="ADJUSTMENT">⚙️ Adjustment</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quantity *</label>
+          <input type="number" id="transactionQuantity" min="1" required placeholder="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Unit Price</label>
+        <input type="number" id="transactionUnitPrice" min="0" step="0.01" placeholder="Auto-filled from product">
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <input type="text" id="transactionNotes" placeholder="Optional notes...">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeModal()" class="btn btn-secondary">Cancel</button>
+      <button onclick="saveTransaction()" class="btn btn-primary"><i class="fas fa-save"></i> Save Transaction</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/transactions.js"></script>
+</body>
+</html>

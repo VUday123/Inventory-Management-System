@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — InvenTrack</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">📦</div>
+      <div><h2>InvenTrack</h2><span>Management System</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="active"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="products.html"><i class="fas fa-box"></i> Products</a>
+      <a href="suppliers.html"><i class="fas fa-truck"></i> Suppliers</a>
+      <a href="transactions.html"><i class="fas fa-exchange-alt"></i> Transactions</a>
+      <div class="nav-section-label">Tools</div>
+      <a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a>
+      <a href="scanner.html"><i class="fas fa-barcode"></i> Barcode Scanner</a>
+      <a href="invoices.html"><i class="fas fa-file-invoice"></i> Invoices</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar" id="userAvatar">U</div>
+        <div class="user-card-info">
+          <strong id="username">Loading...</strong>
+          <span>Administrator</span>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">
+        <h3>Dashboard</h3>
+        <p>Welcome back! Here's what's happening today.</p>
+      </div>
+      <div class="topbar-actions">
+        <a href="products.html" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Add Product</a>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <!-- Low Stock Alert -->
+      <div id="lowStockAlert" class="alert-banner">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span id="lowStockMessage">Some products are running low on stock!</span>
+        <a href="products.html" style="margin-left:auto; color:white; font-weight:700; text-decoration:underline;">View Products →</a>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card blue">
+          <div class="stat-icon"><i class="fas fa-box"></i></div>
+          <div class="stat-info"><h4>Total Products</h4><p id="totalProducts">—</p></div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon"><i class="fas fa-truck"></i></div>
+          <div class="stat-info"><h4>Suppliers</h4><p id="totalSuppliers">—</p></div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon"><i class="fas fa-exchange-alt"></i></div>
+          <div class="stat-info"><h4>Transactions</h4><p id="totalTransactions">—</p></div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-icon"><i class="fas fa-exclamation-circle"></i></div>
+          <div class="stat-info"><h4>Low Stock Items</h4><p id="lowStockItems">—</p></div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+        <!-- Recent Transactions -->
+        <div class="card">
+          <div class="card-header">
+            <div><h3>Recent Transactions</h3><p>Last 30 days activity</p></div>
+            <a href="transactions.html" class="btn btn-outline btn-sm">View All</a>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead><tr><th>Product</th><th>Type</th><th>Qty</th><th>Total</th><th>Date</th></tr></thead>
+              <tbody id="recentTransactionsBody">
+                <tr><td colspan="5" style="text-align:center;padding:30px;color:var(--text-muted)"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Low Stock Products -->
+        <div class="card">
+          <div class="card-header">
+            <div><h3>Low Stock Products</h3><p>Items needing reorder</p></div>
+            <a href="products.html" class="btn btn-outline btn-sm">View All</a>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead><tr><th>Product</th><th>SKU</th><th>Stock</th><th>Reorder</th><th>Status</th></tr></thead>
+              <tbody id="lowStockBody">
+                <tr><td colspan="5" style="text-align:center;padding:30px;color:var(--text-muted)"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
